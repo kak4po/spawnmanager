@@ -22,21 +22,21 @@ end
 local function spawnPlayer(point, done)
     point = point or pick(Config.FirstSpawn)
     waiting = done
-    SixM.Spawn(point.x, point.y, point.z, point.heading or 0, point.model)
+    SudoSix.Spawn(point.x, point.y, point.z, point.heading or 0, point.model)
 end
 
 exports('spawnPlayer', spawnPlayer)
 exports('setAutoSpawn', function(on) auto = on == true end)
 exports('forceRespawn', function() spawnPlayer(pick(Config.Respawn, GetEntityCoords(PlayerPedId()))) end)
 
-AddEventHandler('sixm:ready', function() -- the world has loaded and the player isn't in it yet
+AddEventHandler('sudosix:ready', function() -- the world has loaded and the player isn't in it yet
     if auto then spawnPlayer(pick(Config.FirstSpawn)) end
 end)
 
-AddEventHandler('sixm:died', function(at)
+AddEventHandler('sudosix:died', function(at)
     if not auto then return end
     Wait(Config.RespawnAfter)
-    if auto and SixM.IsDead() then spawnPlayer(pick(Config.Respawn, at)) end
+    if auto and SudoSix.IsDead() then spawnPlayer(pick(Config.Respawn, at)) end
 end)
 
 AddEventHandler('playerSpawned', function()
